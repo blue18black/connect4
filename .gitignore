@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# ビルド成果物（C++ ソルバー）
+*.dll
+*.so
+*.o
+
+# 学習成果物（大きいので管理しない）
+checkpoints/
+runs/
+*.pt
+
+# 解析キャッシュ・対戦結果ログ
+data/cache/
+results/

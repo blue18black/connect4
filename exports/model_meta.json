@@ -1,0 +1,48 @@
+{
+ "file": "connect4_az.onnx",
+ "sha256": "1ea27a0bd8e8c510ab23b4fdb94973ae34173edfb284087d046272a5db4a579f",
+ "source_checkpoint": "best.pt",
+ "iteration": 146,
+ "train_step": 26063,
+ "arch": {
+  "blocks": 5,
+  "channels": 64
+ },
+ "opset": 18,
+ "inputs": {
+  "board": {
+   "shape": [
+    "batch",
+    2,
+    6,
+    7
+   ],
+   "dtype": "float32"
+  }
+ },
+ "outputs": {
+  "policy_logits": {
+   "shape": [
+    "batch",
+    7
+   ],
+   "dtype": "float32"
+  },
+  "value": {
+   "shape": [
+    "batch"
+   ],
+   "dtype": "float32"
+  }
+ },
+ "mcts": {
+  "c_puct": 1.5,
+  "fpu_reduction": 0.25
+ },
+ "check": {
+  "positions": 5901,
+  "max_abs_diff_logits": 7.62939453125e-06,
+  "max_abs_diff_value": 4.947185516357422e-06,
+  "best_move_agreement": 1.0
+ }
+}

@@ -1,0 +1,57 @@
+# 動作確認用の小さい設定（数分〜十数分で終わる）。学習が進むかどうかを確かめるためのもの。
+#   python scripts/train.py --config configs/small.yaml
+
+run_name: small
+device: auto
+seed: 0
+iterations: 12
+
+model:
+  blocks: 5
+  channels: 64
+
+mcts:
+  simulations: 50
+  c_puct: 1.5
+  fpu_reduction: 0.25
+  dirichlet_alpha: 1.0
+  dirichlet_eps: 0.25
+
+selfplay:
+  workers: 4
+  concurrent_games: 64
+  games_per_iteration: 256
+  temperature_moves: 10
+  fresh_simulations: true
+
+train:
+  batch_size: 256
+  optimizer: sgd
+  lr_schedule:
+    - [0, 0.02]
+  momentum: 0.9
+  weight_decay: 1.0e-4
+  sample_reuse: 4
+  buffer_size: 100000
+  min_buffer: 3000
+  value_loss_weight: 1.0
+  amp: true
+
+gating:
+  enabled: true
+  games: 32
+  simulations: 50
+  threshold: 0.55
+  opening_plies: 2
+
+evaluation:
+  interval: 3
+  games: 32
+  simulations: 50
+  opening_plies: 2
+  opponents: ["random", "ab:2", "ab:4"]
+
+paths:
+  checkpoint_dir: checkpoints
+  log_dir: runs
+  results: results/train_eval_small.jsonl
