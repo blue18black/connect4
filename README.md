@@ -76,6 +76,7 @@ tensorboard --logdir runs                             # 損失・勝率のグラ
 - 学習データは自己対局だけ（ソルバー・人間の棋譜は使わない）
 - 入力は手番側から見た 2 プレーン（自分の石・相手の石）、出力は方策 7 列と価値。データ拡張は左右反転のみ
 - 設定は `--set mcts.simulations=100` のように上書きできる。最強モデルは `checkpoints/<run_name>/best.pt`
+- 公開している最終モデル `checkpoints/az5x64/best.pt`（146 イテレーション目、1.5 MB）だけは git で管理している（他のチェックポイントは管理外）
 - 学習済みモデルとの対戦: `python scripts/arena.py az:checkpoints/az5x64/best.pt@200 ab:8 --games 100`（`@0` はネット単体）
 
 ## ソルバーを基準にした強さの評価
