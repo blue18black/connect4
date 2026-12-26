@@ -2,7 +2,9 @@
 
 コネクト4（横7×縦6）の強い AI を、AlphaZero 方式（自己対局のみ）で作るプロジェクト。
 完全解析ソルバーは「答え合わせ役」としてだけ使い、学習データには使わない。
-遊べる Web アプリは別リポジトリ（connect4-Web）に置く。
+遊べる Web アプリは別リポジトリ [connect4-Web](https://github.com/blue18black/connect4-Web) に置いている。
+
+**遊ぶ: https://blue18black.github.io/connect4-Web/**
 
 ## セットアップ（Windows）
 
