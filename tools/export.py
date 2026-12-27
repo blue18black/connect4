@@ -1,6 +1,6 @@
 """学習済みモデルを Web 用の重みファイルに変換する。connect4 リポジトリの .venv の Python で実行する。
 
-  PYTHONIOENCODING=utf-8 ../connect4/.venv/Scripts/python tools/export.py ../connect4/checkpoints/az5x64/best.pt
+  PYTHONIOENCODING=utf-8 ../connect4/.venv/Scripts/python tools/export.py ../connect4/checkpoints/az5x64b/best.pt
 
 model.bin と、移植の検証用データ test/reference.json を書き出す。
 reference.json の期待値は PyTorch（CPU・float32）の推論と、Python 版 MCTS の探索結果。

@@ -48,11 +48,12 @@ test("終局した局面は探索しない", () => {
   assert.equal(x.bestMove(), -1);
 });
 
-test("即勝ちの手を打つ・相手の即勝ちを止める（探索 200 回）", () => {
-  for (const [kifu, want] of [["121212", 0], ["12121", 0], ["4455", 2]]) {
+test("即勝ちの手を打つ・相手の即勝ちを止める・両側が空いた 3 連を作る（探索 200 回）", () => {
+  // "4455" は 3 列目・6 列目のどちらでも勝てる（ソルバーで同点の最善手）
+  for (const [kifu, want] of [["121212", [0]], ["12121", [0]], ["4455", [2, 5]]]) {
     const s = pos(kifu);
     x.reset(s.cur, s.mask);
     x.run(200);
-    assert.equal(x.bestMove(), want, kifu);
+    assert.ok(want.includes(x.bestMove()), `${kifu}: ${x.bestMove()}`);
   }
 });
