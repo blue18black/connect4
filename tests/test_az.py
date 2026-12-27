@@ -161,6 +161,29 @@ def test_selfplay_samples_and_targets():
         assert (pi[~legal] == 0).all()
 
 
+def test_value_decay_targets():
+    """改善案 B: 決着までの手数で価値の大きさが変わる。勝つ側は早いほど、負ける側は粘るほど良い。"""
+    from connect4.az.games import GameResult
+
+    b, samples = Board(), []
+    moves = "1212121"  # 先手が 7 手目で縦に 4 つ
+    for ch in moves:
+        samples.append((b.current, b.mask, np.full(7, 1 / 7, dtype=np.float32), b.ply % 2))
+        b = b.play(int(ch) - 1)
+    r = GameResult(0, b.winner, b.ply, moves, samples)
+    _, _, _, z0 = outcome_targets(r)
+    assert list(z0) == [1, -1, 1, -1, 1, -1, 1]  # 既定は通常の ±1
+    _, _, _, z = outcome_targets(r, 0.5)
+    # ply p の局面から決着まで r = 7 - p 手、大きさ = 1 - 0.5 * (r - 1) / 41
+    expected = [(1 if p % 2 == 0 else -1) * (1 - 0.5 * (7 - p - 1) / 41) for p in range(7)]
+    assert np.allclose(z, expected)
+    assert z[-1] == 1.0  # 次の手で勝つ局面は満点
+    assert all(0 < abs(v) <= 1 for v in z)
+    assert 0 > z[1] > z[3] > z[5] > -1  # 負ける側は決着が遠い（粘れている）ほど 0 に近い
+    # 引き分けは 0 のまま
+    assert (outcome_targets(GameResult(0, None, 7, moves, samples), 0.5)[3] == 0).all()
+
+
 def test_match_against_classic_player():
     from connect4.players import RandomPlayer
 

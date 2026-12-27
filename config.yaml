@@ -24,6 +24,7 @@ selfplay:
   games_per_iteration: 768
   temperature_moves: 10   # 序盤この手数までは訪問回数に比例して確率的に着手
   fresh_simulations: true # 再利用した木とは別に、毎手 simulations 回を新たに探索する
+  value_decay: 0.0        # 価値の目標を決着までの手数で変える強さ（0 = 通常の ±1。configs/az5x64b.yaml を参照）
 
 train:
   batch_size: 512

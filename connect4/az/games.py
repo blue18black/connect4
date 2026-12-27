@@ -133,8 +133,15 @@ def run_games(make_game, n_games: int, evaluators: dict, concurrent: int = 64, s
     return results
 
 
-def outcome_targets(result: GameResult):
-    """GameResult の samples に勝敗（各局面の手番視点 +1/0/-1）を付けて配列化。"""
+def outcome_targets(result: GameResult, value_decay: float = 0.0):
+    """GameResult の samples に価値の目標（各局面の手番視点）を付けて配列化。
+
+    value_decay = 0: 勝ち +1 / 引き分け 0 / 負け -1（AlphaZero の通常の目標）
+    value_decay > 0: 決着までの手数 r（この局面で打つ手を含む）で大きさを変える（改善案 B）
+        大きさ = 1 - value_decay * (r - 1) / 41    （r = 1 は次の手で勝つ局面）
+      勝つ側は早く勝つほど、負ける側は長く粘るほど良い値になる。value_decay < 1 なら
+      勝ち > 引き分け > 負け の順は崩れない。
+    """
     n = len(result.samples)
     cur = np.empty(n, dtype=np.uint64)
     mask = np.empty(n, dtype=np.uint64)
@@ -142,6 +149,12 @@ def outcome_targets(result: GameResult):
     z = np.empty(n, dtype=np.float32)
     for i, (c, m, pol, side) in enumerate(result.samples):
         cur[i], mask[i], pi[i] = c, m, pol
-        z[i] = 0.0 if result.winner is None else (1.0 if result.winner == side else -1.0)
+        if result.winner is None:
+            z[i] = 0.0
+            continue
+        mag = 1.0
+        if value_decay > 0:
+            r = result.plies - int(m).bit_count()  # この局面から決着までの手数
+            mag = 1.0 - value_decay * max(r - 1, 0) / 41
+        z[i] = mag if result.winner == side else -mag
     return cur, mask, pi, z
-

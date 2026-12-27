@@ -56,14 +56,15 @@ def selfplay_task(args):
     """自己対局 n_games 局。戻り値: (cur, mask, pi, z, 統計 dict)。"""
     from .games import outcome_targets, run_games
 
-    model_path, mcts_cfg, n_games, concurrent, temperature_moves, seed, fresh_sims = args
+    model_path, mcts_cfg, n_games, concurrent, temperature_moves, seed, fresh_sims, *rest = args
+    value_decay = rest[0] if rest else 0.0  # 決着までの手数で価値の目標を変える（改善案 B、0 なら通常）
     t = time.perf_counter()
     ev = get_evaluator(model_path, seed)
     n0 = ev.n_evals
     agent = _agent("m", mcts_cfg, add_noise=True, temperature_moves=temperature_moves, record=True,
                    fresh_sims=fresh_sims)
     results = run_games(lambda i: (agent, agent, (), i), n_games, {"m": ev}, concurrent, seed)
-    parts = [outcome_targets(r) for r in results]
+    parts = [outcome_targets(r, value_decay) for r in results]
     cur, mask, pi, z = (np.concatenate([p[k] for p in parts]) for k in range(4))
     winners = [r.winner for r in results]
     stats = {

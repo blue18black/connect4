@@ -118,7 +118,8 @@ class Trainer:
         per = -(-sp.games_per_iteration // sp.workers)
         t = time.perf_counter()
         futs = [pool.submit(selfplay_task, (self.best_path, self.mcts_cfg, per, sp.concurrent_games,
-                                            sp.temperature_moves, [self.cfg.seed, it, w], sp.fresh_simulations))
+                                            sp.temperature_moves, [self.cfg.seed, it, w], sp.fresh_simulations,
+                                            getattr(sp, "value_decay", 0.0)))
                 for w in range(sp.workers)]
         tot = {k: 0 for k in ("games", "plies", "first_wins", "second_wins", "draws", "evals", "positions")}
         for f in futs:  # 完了順でなく投入順に受け取り、再現性を保つ
