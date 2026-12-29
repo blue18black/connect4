@@ -1,10 +1,14 @@
 # connect4-Web
 
+<img src="images/app/192.png" width="96" alt="Connect 4 — AI と対戦 のアイコン">
+
+https://blue18black.github.io/connect4-Web/
+
+https://github.com/blue18black/connect4-Web
+
 ブラウザで遊べる Connect 4（四目並べ）の対戦アプリです。
 AI は AlphaZero 方式で、人間の棋譜も解析済みの正解データも使わず、自己対局だけで学習したニューラルネットワークです。
 計算はすべて遊ぶ人のブラウザの中で行い、サーバー側の計算は要りません。
-
-**遊ぶ: https://blue18black.github.io/connect4-Web/**
 
 学習・評価は [connect4](https://github.com/blue18black/connect4) リポジトリで行っています。
 
@@ -21,6 +25,12 @@ npm start
 - 列をクリックすると、その列に石を落とします。キーボードでは ← → で列を選んで Enter、または数字の 1〜7 で打てます。
 - 縦・横・斜めのどれかに 4 つ並べた方の勝ちです。
 - 待った・ヒント（列ごとのあなたの勝率）・形勢グラフ・棋譜のコピー（connect4 リポジトリと同じ「4453」形式）があります。
+
+## ダウンロードして遊ぶ
+
+[公開ページ](https://blue18black.github.io/connect4-Web/)を開き、ブラウザのメニューの「ホーム画面に追加」や「アプリをインストール」で、スマホやパソコンに入れられます。中身はブラウザ版と同じで、全画面で開きます。電波があるときに一度開いておくと、電波がないときも遊べます。
+
+ブラウザのまま遊ぶときも、スマホでは画面を押すと全画面になります（iPhone の Safari は対応していないことがあります。ホーム画面に追加してください）。
 
 ## 強さ
 

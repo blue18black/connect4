@@ -7,7 +7,11 @@
 <meta name="description" content="自己対局だけで学習した AI と Connect 4（四目並べ）で対戦できます。強さは5段階。">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9edf3">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f141c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232457b8'/><circle cx='10' cy='21' r='6' fill='%23d8342c'/><circle cx='22' cy='21' r='6' fill='%23f2b705'/><circle cx='22' cy='9' r='6' fill='%23d8342c'/></svg>">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Connect 4 — AI と対戦"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://blue18black.github.io/connect4-Web/">
+<meta property="og:title" content="Connect 4 — AI と対戦"><meta property="og:description" content="自己対局だけで学習した AI と、3Dの盤で対戦できる Connect 4（四目並べ）。強さは5段階。">
+<meta property="og:image" content="https://blue18black.github.io/connect4-Web/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/app/192.png"><link rel="apple-touch-icon" href="images/app/apple.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Connect 4">
 <style>
   :root {
     --bg: #e9edf3; --panel: #f7f9fb; --ink: #141b26; --muted: #586274; --rule: #cbd3de;
@@ -173,5 +177,14 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="app.js"></script>
+<script>
+/* 全画面とダウンロード（画面には何も出さない）。スマホで、最初に画面を押したときと、始めるボタンを押したときに全画面にする。
+   LINE などのアプリの中で開いた画面では、表示が乱れることがあるので使わない。iPhone の Safari は対応していないことがある */
+if (!/\bLine\/|FBAN|FBAV|Instagram|Twitter|; wv\)/i.test(navigator.userAgent) && document.documentElement.requestFullscreen && matchMedia('(pointer:coarse)').matches) {
+  let first = true;
+  addEventListener('click', e => { if (document.fullscreenElement || matchMedia('(display-mode:fullscreen)').matches || !first && !e.target.closest?.('#start')) return; first = false; document.documentElement.requestFullscreen({ navigationUI:'hide' }).catch(() => {}); }, true);
+}
+if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).catch(e => console.warn('ダウンロードの準備ができませんでした', e));
+</script>
 </body>
 </html>
