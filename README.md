@@ -4,8 +4,6 @@
 
 https://blue18black.github.io/connect4-Web/
 
-https://github.com/blue18black/connect4-Web
-
 ブラウザで遊べる Connect 4（四目並べ）の対戦アプリです。
 AI は AlphaZero 方式で、人間の棋譜も解析済みの正解データも使わず、自己対局だけで学習したニューラルネットワークです。
 計算はすべて遊ぶ人のブラウザの中で行い、サーバー側の計算は要りません。
