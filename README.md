@@ -46,6 +46,7 @@ Connect 4 は先手必勝のゲームなので、AI が後手のときは理論�
 | --- | --- |
 | `index.html` | 画面の見た目 |
 | `app.js` | 画面と対局の進行 |
+| `view3d.js` | 3D の盤（[Three.js](https://threejs.org/) を CDN から読み込む。使えない時は平らな盤で遊べる） |
 | `rules.js` | 盤面・勝敗判定（画面用） |
 | `levels.js` | 強さの設定 |
 | `players.js` | 強さごとの打ち方・形勢・ヒント（ブラウザと検証用の道具で共通） |
