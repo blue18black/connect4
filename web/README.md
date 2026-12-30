@@ -1,18 +1,14 @@
-# connect4-Web
-
-<img src="images/app/192.png" width="96" alt="Connect 4 — AI と対戦 のアイコン">
-
-https://blue18black.github.io/connect4-Web/
+# Connect 4 の対戦ページ
 
 ブラウザで遊べる Connect 4（四目並べ）の対戦アプリです。
 AI は AlphaZero 方式で、人間の棋譜も解析済みの正解データも使わず、自己対局だけで学習したニューラルネットワークです。
 計算はすべて遊ぶ人のブラウザの中で行い、サーバー側の計算は要りません。
 
-学習・評価は [connect4](https://github.com/blue18black/connect4) リポジトリで行っています。
+学習・評価は[リポジトリの一番上](../README.md)で行っています。
 
 ## 遊び方
 
-Node.js が必要です。
+Node.js が必要です。コマンドはこの `web/` フォルダで実行します。
 
 ```
 npm start
@@ -22,13 +18,7 @@ npm start
 
 - 列をクリックすると、その列に石を落とします。キーボードでは ← → で列を選んで Enter、または数字の 1〜7 で打てます。
 - 縦・横・斜めのどれかに 4 つ並べた方の勝ちです。
-- 待った・ヒント（列ごとのあなたの勝率）・形勢グラフ・棋譜のコピー（connect4 リポジトリと同じ「4453」形式）があります。
-
-## ダウンロードして遊ぶ
-
-[公開ページ](https://blue18black.github.io/connect4-Web/)を開き、ブラウザのメニューの「ホーム画面に追加」や「アプリをインストール」で、スマホやパソコンに入れられます。中身はブラウザ版と同じで、全画面で開きます。電波があるときに一度開いておくと、電波がないときも遊べます。
-
-ブラウザのまま遊ぶときも、スマホでは画面を押すと全画面になります（iPhone の Safari は対応していないことがあります。ホーム画面に追加してください）。
+- 待った・ヒント（列ごとのあなたの勝率）・形勢グラフ・棋譜のコピー（Python 版と同じ「4453」形式）があります。
 
 ## 強さ
 
@@ -43,9 +33,9 @@ Connect 4 は先手必勝のゲームなので、AI が後手のときは理論�
 | 上級 | 同 200 回 | **100勝 0分 0敗** | 100敗（27.6 手） |
 | 最強 | 同 800 回 | **100勝 0分 0敗** | 100敗（35.2 手） |
 
-- モデルは connect4 リポジトリの `checkpoints/az5x64b/best.pt` です（負けるときは長く粘るように学習させたもの）。前のモデル（`az5x64`）では、最強の後手は平均 26.6 手で負けていました。
+- モデルは `checkpoints/az5x64b/best.pt` です（負けるときは長く粘るように学習させたもの）。前のモデル（`az5x64`）では、最強の後手は平均 26.6 手で負けていました。
 - 最強以外は、最初の 4 手を少しばらつかせて、毎回同じ棋譜にならないようにしています（上の結果はこれを含んだもの）。
-- 推論と探索は Python 版（connect4 リポジトリ）と同じ結果になることをテストで確かめています。
+- 推論と探索は Python 版と同じ結果になることをテストで確かめています。
 - 速さ（この開発用 PC の Chrome で実測）: 推論 1 局面 0.53 ms、最強の 1 手（800 回）0.39 秒。スマホなどでは数倍かかることがあります（未計測）。
 
 ## 構成
@@ -65,7 +55,7 @@ Connect 4 は先手必勝のゲームなので、AI が後手のときは理論�
 | `test/` | テスト（Python 版と推論・探索の結果が一致するかなど） |
 | `tools/` | 開発用の道具（重みの書き出し、ソルバーとの対戦、速度計測、開発用サーバー） |
 
-画面と対局の進め方は [Reversi-Web](https://github.com/blue18black/Reversi-Web) と同じ作りです。
+画面と対局の進め方は [リバーシ](https://github.com/blue18black/Othello) と同じ作りです。
 
 ## 開発
 
@@ -76,22 +66,20 @@ npm test
 node tools/bench.mjs   # 推論・探索の速さ
 ```
 
-学習済みモデルを差し替えるときは、隣に置いた connect4 リポジトリの Python で重みを書き出します（Git Bash の場合）。
+学習済みモデルを差し替えるときは、このリポジトリの Python で重みを書き出します（Git Bash の場合）。
 
 ```
-PYTHONIOENCODING=utf-8 ../connect4/.venv/Scripts/python tools/export.py ../connect4/checkpoints/az5x64b/best.pt
+PYTHONIOENCODING=utf-8 ../.venv/Scripts/python tools/export.py ../checkpoints/az5x64b/best.pt
 npm test
 ```
 
 `test/reference.json`（Python 版の推論・探索の結果）も一緒に作り直されます。
-ソルバーとの対戦で強さを測るには次を実行します（connect4 リポジトリのソルバーを使います）。
+ソルバーとの対戦で強さを測るには次を実行します（このリポジトリのソルバーを使います）。
 
 ```
-PYTHONIOENCODING=utf-8 ../connect4/.venv/Scripts/python tools/match.py --levels 1,2,3,4,5 --games 100
+PYTHONIOENCODING=utf-8 ../.venv/Scripts/python tools/match.py --levels 1,2,3,4,5 --games 100
 ```
 
 ## 公開
 
-https://blue18black.github.io/connect4-Web/
-
-GitHub Pages で `main` ブランチの一番上（root）を配信します。`main` にプッシュすると反映されます。
+`main` ブランチにプッシュして `web/` が変わると、GitHub Actions がこのフォルダを GitHub Pages に公開します（設定は `.github/workflows/pages.yml`）。

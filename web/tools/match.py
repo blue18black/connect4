@@ -1,8 +1,8 @@
-"""Web 版の AI（強さの設定ごと）を、connect4 リポジトリの完全解析ソルバーと対戦させる。
+"""Web 版の AI（強さの設定ごと）を、このリポジトリの完全解析ソルバーと対戦させる。
 
-  PYTHONIOENCODING=utf-8 ../connect4/.venv/Scripts/python tools/match.py --levels 1,2,3,4,5 --games 100
+  PYTHONIOENCODING=utf-8 ../.venv/Scripts/python tools/match.py --levels 1,2,3,4,5 --games 100
 
-- ソルバーは同じスコア（同じ勝敗・同じ決着手数）の手が複数あればランダムに選ぶ（connect4 リポジトリの vs_solver.py と同じ）
+- ソルバーは同じスコア（同じ勝敗・同じ決着手数）の手が複数あればランダムに選ぶ（このリポジトリの vs_solver.py と同じ）
 - Web 版はブラウザと同じ打ち方（序盤のばらつき・入門のでたらめな手を含む）。Node で engine-cli.mjs を動かす
 - AI の手のうち、勝敗の結果を悪化させた手の数も数える
 """
@@ -16,7 +16,7 @@ import time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CONNECT4 = os.environ.get("CONNECT4_DIR", os.path.join(HERE, "..", "..", "connect4"))
+CONNECT4 = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, CONNECT4)
 
 _web = _cache = None

@@ -1,10 +1,18 @@
 # connect4-ai
 
+<img src="web/images/app/192.png" width="96" alt="Connect 4 — AI と対戦 のアイコン">
+
+https://blue18black.github.io/connect4/
+
 コネクト4（横7×縦6）の強い AI を、AlphaZero 方式（自己対局のみ）で作るプロジェクト。
 完全解析ソルバーは「答え合わせ役」としてだけ使い、学習データには使わない。
-遊べる Web アプリは別リポジトリ [connect4-Web](https://github.com/blue18black/connect4-Web) に置いている。
+ブラウザで遊べる対戦ページは [web/](web/) にある。
 
-**遊ぶ: https://blue18black.github.io/connect4-Web/**
+## ダウンロードして遊ぶ
+
+[公開ページ](https://blue18black.github.io/connect4/)を開き、ブラウザのメニューの「ホーム画面に追加」や「アプリをインストール」で、スマホやパソコンに入れられます。中身はブラウザ版と同じで、全画面で開きます。電波があるときに一度開いておくと、電波がないときも遊べます。
+
+ブラウザのまま遊ぶときも、スマホでは画面を押すと全画面になります（iPhone の Safari は対応していないことがあります。ホーム画面に追加してください）。
 
 ## セットアップ（Windows）
 
@@ -118,7 +126,7 @@ python scripts/mistakes.py --detail results/solver_eval_best_detail_best.jsonl -
 - `vs_solver.py` のソルバーは、同じスコアの手が複数あればランダムに選ぶ。AI の全部の手をソルバーで採点して記録する
 - `mistakes.py` は間違いを「即勝ちを逃した／相手の即勝ちを許した／何手で負けるか」などに分類して `results/mistakes.md` に書く
 
-## ONNX 書き出し（Web 版 connect4-Web 用）
+## ONNX 書き出し
 
 ```powershell
 python scripts/export_onnx.py checkpoints/az5x64/best.pt   # exports/ に書き出して PyTorch と照合
@@ -198,4 +206,4 @@ tests/
 - [x] フェーズ2: ベースライン AI・完全解析ソルバー・arena
 - [x] フェーズ3: AlphaZero 学習
 - [x] フェーズ4: 強さの評価
-- [x] フェーズ5: ONNX 書き出し（UI は connect4-Web）
+- [x] フェーズ5: ONNX 書き出し（対戦ページは web/）

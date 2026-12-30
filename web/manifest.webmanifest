@@ -1,5 +1,5 @@
 {
-  "id": "/connect4-Web/",
+  "id": "/connect4/",
   "name": "Connect 4 — AI と対戦",
   "short_name": "Connect 4",
   "description": "自己対局だけで学習した AI と、3Dの盤で対戦できる Connect 4（四目並べ）。強さは5段階。",

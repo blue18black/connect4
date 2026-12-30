@@ -1,4 +1,4 @@
-# Connect 4 AI モデル 入出力仕様（connect4-Web 向け）
+# Connect 4 AI モデル 入出力仕様（対戦ページ web/ 向け）
 
 このフォルダのモデルを Web（onnxruntime-web など）で動かすための仕様です。
 モデルは自己対局だけで学習した AlphaZero 方式のネット（5 ブロック・64ch の ResNet）です。

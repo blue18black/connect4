@@ -1,6 +1,6 @@
-"""学習済みモデルを Web 用の重みファイルに変換する。connect4 リポジトリの .venv の Python で実行する。
+"""学習済みモデルを Web 用の重みファイルに変換する。web/ フォルダで、リポジトリの .venv の Python を使って実行する。
 
-  PYTHONIOENCODING=utf-8 ../connect4/.venv/Scripts/python tools/export.py ../connect4/checkpoints/az5x64b/best.pt
+  PYTHONIOENCODING=utf-8 ../.venv/Scripts/python tools/export.py ../checkpoints/az5x64b/best.pt
 
 model.bin と、移植の検証用データ test/reference.json を書き出す。
 reference.json の期待値は PyTorch（CPU・float32）の推論と、Python 版 MCTS の探索結果。
@@ -13,7 +13,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-CONNECT4 = os.environ.get("CONNECT4_DIR", os.path.join(ROOT, "..", "connect4"))
+CONNECT4 = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, CONNECT4)
 
 import torch  # noqa: E402
